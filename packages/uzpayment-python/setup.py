@@ -2,14 +2,14 @@ from setuptools import setup, find_packages
 
 setup(
     name="uzpayment",
-    version="1.0.0",
+    version="2.0.0",
     packages=find_packages(),
     author="Jasper",
     author_email="salomh46@gmail.com",
     description="Universal Payment Gateway SDK for Uzbekistan (Click, Payme, Uzum Bank, Paynet)",
     long_description=open("README.md", encoding="utf-8").read(),
     long_description_content_type="text/markdown",
-    url="https://github.com/salomh46-rgb/uzpayment-sdk",
+    url="https://github.com/jaskarov/uzpayment-monorepo",
     license="MIT",
     classifiers=[
         "Programming Language :: Python :: 3",

@@ -7,6 +7,8 @@ class PaymeConfig:
     secret_key: str
     test_mode: bool = False
     endpoint: str = "/api/v1/payments/payme"
+    # Official Payme CreateTransaction freshness window (12 hours in ms); None disables check.
+    transaction_timeout_ms: Optional[int] = 12 * 60 * 60 * 1000
 
 @dataclass
 class ClickConfig:

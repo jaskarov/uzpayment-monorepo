@@ -1,48 +1,87 @@
+import pytest
+from decimal import Decimal, ROUND_HALF_UP
 from uzpayment.ofd import OfdItem, OfdFiscalReceipt
+
 
 def test_ofd_receipt_calculation():
     item1 = OfdItem(
         name="Stomatologik tozalash (Air-Flow)",
         spic="08623001001000000",
         package_code="796",
-        price=45000000, # 450,000 UZS in Tiyns
+        price=45000000,  # 450,000 UZS in Tiyns
         amount=45000000,
         count=1,
-        vat_percent=12
+        vat_percent=12,
     )
 
     item2 = OfdItem(
         name="Tish pastasi va cho'tka to'plami",
         spic="03314002001000000",
         package_code="796",
-        price=5000000, # 50,000 UZS in Tiyns
+        price=5000000,  # 50,000 UZS in Tiyns
         amount=5000000,
         count=1,
-        vat_percent=12
+        vat_percent=12,
     )
 
     receipt = OfdFiscalReceipt(
         order_id="ORD-99812",
         items=[item1, item2],
-        client_phone="+998901234567"
+        received_card=50000000,
+        client_phone="+998901234567",
     )
 
-    # 1. Total Amount Check
-    assert receipt.calculate_total() == 50000000 # 500,000 UZS
+    assert receipt.calculate_total() == 50000000
 
-    # 2. Total VAT 12% calculation (amount * 12 / 112)
-    total_vat = receipt.calculate_total_vat()
-    assert total_vat > 0
-    assert total_vat == int(50000000 * 12 / 112)
+    # Decimal ROUND_HALF_UP per item:
+    # 45000000 * 12 / 112 = 4821428.571... -> 4821429
+    #  5000000 * 12 / 112 =  535714.285... ->  535714
+    # Sum = 5357143 (NOT float-truncated 5357142).
+    expected_vat = int((Decimal(45000000) * 12 / 112).quantize(Decimal("1"), ROUND_HALF_UP)) + int(
+        (Decimal(5000000) * 12 / 112).quantize(Decimal("1"), ROUND_HALF_UP)
+    )
+    assert receipt.calculate_total_vat() == expected_vat == 5357143
 
-    # 3. Payme JSON-RPC payload format
     payme_payload = receipt.to_payme_fiscal_detail()
     assert payme_payload["receipt_type"] == 0
     assert len(payme_payload["items"]) == 2
     assert payme_payload["items"][0]["code"] == "08623001001000000"
+    assert payme_payload["items"][0]["vat"] == 4821429
 
-    # 4. Click OFD payload format
     click_payload = receipt.to_click_ofd_payload()
     assert click_payload["order_id"] == "ORD-99812"
     assert click_payload["total_amount"] == 50000000
-    assert len(click_payload["items"]) == 2
+    assert click_payload["vat_amount"] == 5357143
+
+
+def test_ofd_zero_vat_and_validation():
+    zero_vat_item = OfdItem(
+        name="Imtiyozli xizmat",
+        spic="08623001001000000",
+        package_code="796",
+        price=100000,
+        amount=100000,
+        count=1,
+        vat_percent=0,
+    )
+    receipt = OfdFiscalReceipt(order_id="ORD-0", items=[zero_vat_item])
+    assert receipt.calculate_total_vat() == 0
+    assert receipt.to_payme_fiscal_detail()["items"][0]["vat_percent"] == 0
+    assert receipt.to_payme_fiscal_detail()["items"][0]["vat"] == 0
+
+    with pytest.raises(ValueError):
+        OfdItem("Bad SPIC", "12345", "796", 100, 100)
+    with pytest.raises(ValueError):
+        OfdItem("Non-digit SPIC", "0862300100100000A", "796", 100, 100)
+    with pytest.raises(ValueError):
+        OfdItem("Bad pkg", "08623001001000000", "pcs", 100, 100)
+    with pytest.raises(ValueError):
+        OfdItem("Bad count", "08623001001000000", "796", 100, 100, count=0)
+    with pytest.raises(ValueError):
+        OfdItem("Bool count", "08623001001000000", "796", 100, 100, count=True)
+    with pytest.raises(ValueError):
+        OfdItem("Neg price", "08623001001000000", "796", -100, -100)
+    with pytest.raises(ValueError):
+        OfdItem("Amount mismatch", "08623001001000000", "796", 100, 250, count=2)
+    with pytest.raises(ValueError):
+        OfdFiscalReceipt(order_id="ORD-BAD", items=[zero_vat_item], received_card=50000)

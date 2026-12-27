@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "uzpayment"
-version = "1.0.0"
+version = "2.0.0"
 description = "Universal Multi-Provider Payment Gateway SDK for Uzbekistan (Click, Payme, Uzum Bank, Paynet)"
 readme = "README.md"
 authors = [{ name = "Jasper", email = "salomh46@gmail.com" }]
@@ -32,5 +32,5 @@ flask = ["flask>=2.0.0"]
 dev = ["pytest>=7.0.0", "pytest-cov>=4.0.0"]
 
 [project.urls]
-"Homepage" = "https://github.com/salomh46-rgb/uzpayment-sdk"
-"Bug Tracker" = "https://github.com/salomh46-rgb/uzpayment-sdk/issues"
+"Homepage" = "https://github.com/jaskarov/uzpayment-monorepo"
+"Bug Tracker" = "https://github.com/jaskarov/uzpayment-monorepo/issues"

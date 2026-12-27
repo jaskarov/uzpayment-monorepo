@@ -104,6 +104,6 @@ pytest -v tests/
 ---
 
 ## 👨‍💻 Muallif & Dasturchi
-- **Muallif:** [Javohirbek Asqarov (Jasper)](https://github.com/salomh46-rgb)
+- **Muallif:** [Javohirbek Asqarov (Jasper)](https://github.com/jaskarov)
 - **Portfolio:** [bestportfoliyo-o4z2.vercel.app](https://bestportfoliyo-o4z2.vercel.app/)
 - **Litsenziya:** MIT License

@@ -1,3 +1,4 @@
+from typing import Any
 from fastapi import FastAPI
 from uzpayment import UzPayment, PaymeConfig, ClickConfig, AccountVerificationResult, PaymentProviderType
 from uzpayment.integrations.fastapi import create_payment_router

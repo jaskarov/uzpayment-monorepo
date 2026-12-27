@@ -1,9 +1,8 @@
 {
   "name": "@javohirbek3302/uzpayment-sdk",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Universal Multi-Provider Payment Gateway SDK for Uzbekistan (Click, Payme, Uzum Bank, Paynet)",
   "main": "dist/index.js",
-  "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
   "files": [
     "dist",
@@ -30,12 +29,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/salomh46-rgb/uzpayment-sdk.git"
+    "url": "git+https://github.com/jaskarov/uzpayment-monorepo.git"
   },
   "bugs": {
-    "url": "https://github.com/salomh46-rgb/uzpayment-sdk/issues"
+    "url": "https://github.com/jaskarov/uzpayment-monorepo/issues"
   },
-  "homepage": "https://github.com/salomh46-rgb/uzpayment-sdk#readme",
+  "homepage": "https://github.com/jaskarov/uzpayment-monorepo#readme",
   "devDependencies": {
     "@types/node": "^26.4.1",
     "typescript": "^7.0.2"

@@ -90,7 +90,7 @@ if (!isPayme) {
 ## 👨‍💻 Author
 
 **Javohirbek Asqarov (Jasper)**
-- GitHub: [@salomh46-rgb](https://github.com/salomh46-rgb)
+- GitHub: [@jaskarov](https://github.com/jaskarov)
 - Telegram: [@Dr_eviluz](https://t.me/Dr_eviluz)
 - Email: [salomh46@gmail.com](mailto:salomh46@gmail.com)
 

@@ -20,7 +20,8 @@ class PaymentStatus(str, Enum):
 class AccountVerificationResult:
     is_valid: bool
     order_id: str
-    expected_amount: Optional[int] = None # in Tiyns (1 sum = 100 tiyn) or Sums
+    # Exact integer in provider's native unit (tiyn for Payme/Uzum, UZS for Click/Paynet).
+    expected_amount: Optional[int] = None
     detail: Optional[str] = None
     additional_data: Dict[str, Any] = field(default_factory=dict)
 
